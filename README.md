@@ -32,13 +32,13 @@ permissions:
 
 jobs:
   ci:
-    uses: Linkcharsoft/linkchar-frontend-workflows/.github/workflows/next-ci.yml@v3.0.0
+    uses: Linkcharsoft/linkchar-frontend-workflows/.github/workflows/next-ci.yml@v3.0.1
 
   dependabot:
     needs: ci
     # Dependabot's PRs, whoever pushed last: the called workflow decides which pushers it trusts.
     if: ${{ !cancelled() && github.event.pull_request.user.login == 'dependabot[bot]' }}
-    uses: Linkcharsoft/linkchar-frontend-workflows/.github/workflows/dependabot-review.yml@v3.0.0
+    uses: Linkcharsoft/linkchar-frontend-workflows/.github/workflows/dependabot-review.yml@v3.0.1
     permissions:
       actions: read
       contents: write
@@ -74,7 +74,7 @@ A caller still gating the job on `github.actor == 'dependabot[bot]'` (the v2.0.0
 
 ```yaml
   ci:
-    uses: Linkcharsoft/linkchar-frontend-workflows/.github/workflows/next-ci.yml@v3.0.0
+    uses: Linkcharsoft/linkchar-frontend-workflows/.github/workflows/next-ci.yml@v3.0.1
     secrets:
       PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
     with:
